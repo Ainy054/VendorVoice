@@ -1,0 +1,161 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#12372a">
+  <meta name="description" content="A voice-first daily business notebook for India's street vendors.">
+  <title>ThelaTally — Your business, in your voice</title>
+  <link rel="stylesheet" href="/static/styles.css">
+</head>
+<body>
+<header class="topbar">
+<a class="brand" href="/">
+<span class="brand-mark">TT</span>
+<span>ThelaTally<small>Simple hisaab. Every day.</small>
+</span>
+</a>
+<span class="live">
+<i>
+</i> Local workspace</span>
+</header>
+<main class="shell">
+  <section class="hero">
+    <div>
+<p class="eyebrow">MADE FOR EVERYDAY BUSINESS</p>
+<h1>Your shop's hisaab,<br>
+<em>just say it.</em>
+</h1>
+<p class="sub">Record purchases, sales, expenses and stock in a few words. Speak or type — ThelaTally keeps the day organised.</p>
+</div>
+    <div class="hero-art" aria-hidden="true">
+<div class="sun">
+</div>
+<div class="crate crate-one">🍅</div>
+<div class="crate crate-two">🥬</div>
+<div class="crate crate-three">🍋</div>
+<div class="art-label">A simpler way to keep track</div>
+</div>
+  </section>
+  <section class="metrics" aria-label="Today's summary">
+    <article class="metric">
+<span>Today's sales</span>
+<strong id="sales">₹0</strong>
+<small>Money received</small>
+</article>
+    <article class="metric">
+<span>Purchases</span>
+<strong id="purchases">₹0</strong>
+<small>Stock bought</small>
+</article>
+    <article class="metric">
+<span>Expenses</span>
+<strong id="expenses">₹0</strong>
+<small>Other spending</small>
+</article>
+    <article class="metric accent">
+<span>Estimated net</span>
+<strong id="net">₹0</strong>
+<small>Sales − purchases − expenses</small>
+</article>
+  </section>
+  <section class="workspace">
+    <div class="panel capture">
+      <div class="panel-heading">
+<div>
+<p class="eyebrow">QUICK ENTRY</p>
+<h2>Tell me what happened</h2>
+</div>
+<span class="step">01 / RECORD</span>
+</div>
+      <div class="voice-box">
+        <button id="mic" class="mic" aria-label="Start voice recording">
+<span>🎙</span>
+</button>
+        <div>
+<strong id="voice-title">Tap to speak</strong>
+<p id="voice-help">Try: “I bought 20 kg tomatoes for 400 rupees.”</p>
+</div>
+      </div>
+      <label for="phrase">Or type in English / Hinglish</label>
+      <div class="phrase-row">
+<input id="phrase" placeholder="e.g. I sold 12 kg tomatoes for 360 rupees">
+<button id="parse" class="primary">Understand</button>
+</div>
+      <p class="hint">Voice recognition depends on browser and internet support. You can always type instead.</p>
+      <div id="review" class="review hidden">
+        <div class="review-title">
+<strong>Check before saving</strong>
+<span>Review entry</span>
+</div>
+        <div class="form-grid">
+          <label>Type<select id="kind">
+<option value="purchase">Purchase</option>
+<option value="sale">Sale</option>
+<option value="expense">Expense</option>
+<option value="waste">Spoiled / wasted</option>
+</select>
+</label>
+          <label>Item<input id="item" value="tomatoes">
+</label>
+          <label>Quantity<input id="quantity" type="number" min="0.01" step="any" value="20">
+</label>
+          <label>Unit<input id="unit" value="kg">
+</label>
+          <label>Amount (₹)<input id="amount" type="number" min="0" step="0.01" value="400">
+</label>
+          <label>Note (optional)<input id="note" placeholder="e.g. morning market">
+</label>
+        </div>
+        <button id="save" class="primary full">Save transaction</button>
+      </div>
+      <div id="message" class="message" role="status">
+</div>
+    </div>
+    <aside class="panel ask">
+      <p class="eyebrow">ASK YOUR BUSINESS</p>
+<h2>Need a quick answer?</h2>
+      <p>Ask about your recorded numbers in everyday language.</p>
+      <div class="quick-asks">
+<button data-question="How much did I sell today?">How much did I sell today?</button>
+<button data-question="What is my estimated net today?">What is my estimated net today?</button>
+<button data-question="What stock do I have?">What stock do I have?</button>
+</div>
+      <div class="answer" id="answer">Your business summary will show here.</div>
+    </aside>
+  </section>
+  <section class="lower-grid">
+    <section class="panel">
+<div class="panel-heading">
+<div>
+<p class="eyebrow">INVENTORY</p>
+<h2>Stock on hand</h2>
+</div>
+<span class="step">LIVE</span>
+</div>
+<div id="stock" class="stock-list">
+<p class="empty">No stock recorded yet.</p>
+</div>
+</section>
+    <section class="panel">
+<div class="panel-heading">
+<div>
+<p class="eyebrow">TODAY'S ACTIVITY</p>
+<h2>Recent entries</h2>
+</div>
+<span class="step" id="count">0 ENTRIES</span>
+</div>
+<div id="history" class="history">
+<p class="empty">Your saved entries will appear here.</p>
+</div>
+</section>
+  </section>
+  <footer>
+<span>© 2026 ThelaTally · Prototype for India's small vendors</span>
+<span>Data stays in this browser's local database.</span>
+</footer>
+</main>
+<script src="/static/app.js">
+</script>
+</body>
+</html>

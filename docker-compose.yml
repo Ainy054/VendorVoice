@@ -1,0 +1,14 @@
+services:
+  thelatally:
+    build: .
+    container_name: thelatally-app
+    ports:
+      - "${PORT:-3000}:3000"
+    environment:
+      DATABASE_PATH: /app/data/thelatally.db
+      PORT: 3000
+    volumes:
+      - thelatally_data:/app/data
+    restart: unless-stopped
+volumes:
+  thelatally_data:
